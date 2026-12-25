@@ -84,6 +84,7 @@ Output/
 | --- | --- |
 | `Common/ItemCommonInfo.json` | Locale-independent item properties |
 | `Common/StatusIcon.json` | Status icon file names |
+| `Book.json` | Book background colors and paginated text |
 | `ItemInfo.json` | Item names and descriptions |
 | `ItemRandomOptionName.json` | Random option display names |
 | `MapInfo.json` | Map display names and sign titles |

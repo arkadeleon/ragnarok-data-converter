@@ -37,6 +37,10 @@ struct Convert: ParsableCommand {
     func convertBrazil() throws {
         let root = input.appendingPathIgnoringCase("Brazil")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .ptBR
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/iteminfo_new.lub")),
             to: output, for: .ptBR, encoding: .utf8
@@ -70,6 +74,10 @@ struct Convert: ParsableCommand {
     func convertChina() throws {
         let root = input.appendingPathIgnoringCase("China")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .zhHans
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/iteminfo_new.lub")),
             to: output, for: .zhHans, encoding: .utf8
@@ -116,6 +124,13 @@ struct Convert: ParsableCommand {
             let data = root.appendingPathIgnoringCase("data/\(language)")
             let luaFiles = root.appendingPathIgnoringCase("data/luafiles514/\(language)/lua files")
 
+            try BookConverter().convert(
+                from: [
+                    root.appendingPathIgnoringCase("data/book"),
+                    data.appendingPathIgnoringCase("book"),
+                ],
+                to: output, for: locale
+            )
             try ItemInfoConverter().convert(
                 from: .txt(
                     displayNameTableURL: data.appendingPathIgnoringCase("idnum2itemdisplaynametable.txt"),
@@ -146,6 +161,10 @@ struct Convert: ParsableCommand {
     func convertIndonesia() throws {
         let root = input.appendingPathIgnoringCase("Indonesia")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .id
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/iteminfo_new.lub")),
             to: output, for: .id, encoding: .utf8
@@ -175,6 +194,10 @@ struct Convert: ParsableCommand {
     func convertInternational() throws {
         let root = input.appendingPathIgnoringCase("International")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .en
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/iteminfo.lub")),
             to: output, for: .en
@@ -204,6 +227,10 @@ struct Convert: ParsableCommand {
     func convertJapan() throws {
         let root = input.appendingPathIgnoringCase("Japan")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .ja
+        )
         try ItemInfoConverter().convert(
             from: .txt(
                 displayNameTableURL: root.appendingPathIgnoringCase("data/idnum2itemdisplaynametable.txt"),
@@ -249,6 +276,10 @@ struct Convert: ParsableCommand {
             to: output
         )
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .ko
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/itemInfo_true.lub")),
             to: output, for: .ko
@@ -293,6 +324,10 @@ struct Convert: ParsableCommand {
             let system = root.appendingPathIgnoringCase("System/\(language)")
             let luaFiles = root.appendingPathIgnoringCase("data/\(language)/LuaFiles514/lua files")
 
+            try BookConverter().convert(
+                from: [root.appendingPathIgnoringCase("data/\(language)/book")],
+                to: output, for: locale, encoding: .utf8
+            )
             try ItemInfoConverter().convert(
                 from: .lua(itemInfoURL: system.appendingPathIgnoringCase("iteminfo_new.lub")),
                 to: output, for: locale, encoding: .utf8
@@ -325,6 +360,10 @@ struct Convert: ParsableCommand {
     func convertRussia() throws {
         let root = input.appendingPathIgnoringCase("Russia")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .ru
+        )
         try ItemInfoConverter().convert(
             from: .txt(
                 displayNameTableURL: root.appendingPathIgnoringCase("data/idnum2itemdisplaynametable.txt"),
@@ -357,6 +396,10 @@ struct Convert: ParsableCommand {
     func convertTaiwan() throws {
         let root = input.appendingPathIgnoringCase("Taiwan")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .zhHant
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/iteminfo_new.lub")),
             to: output, for: .zhHant, encoding: .utf8
@@ -390,6 +433,10 @@ struct Convert: ParsableCommand {
     func convertThailand() throws {
         let root = input.appendingPathIgnoringCase("Thailand")
 
+        try BookConverter().convert(
+            from: [root.appendingPathIgnoringCase("data/book")],
+            to: output, for: .th
+        )
         try ItemInfoConverter().convert(
             from: .lua(itemInfoURL: root.appendingPathIgnoringCase("System/itemInfo_new.lub")),
             to: output, for: .th, encoding: .utf8
