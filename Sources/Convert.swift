@@ -57,6 +57,10 @@ struct Convert: ParsableCommand {
             from: .txt(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.txt")),
             to: output, for: .ptBR
         )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
+            to: output, for: .ptBR
+        )
         try MonsterNameConverter().convert(
             from: root.appendingPathIgnoringCase("mobname.txt"),
             to: output, for: .ptBR
@@ -92,6 +96,10 @@ struct Convert: ParsableCommand {
         )
         try MessageStringConverter().convert(
             from: .csv(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.csv"), column: 1),
+            to: output, for: .zhHans
+        )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
             to: output, for: .zhHans
         )
         try MonsterNameConverter().convert(
@@ -146,6 +154,10 @@ struct Convert: ParsableCommand {
                 from: .txt(msgStringTableURL: data.appendingPathIgnoringCase("msgstringtable.txt")),
                 to: output, for: locale
             )
+            try MetalProcessItemListConverter().convert(
+                from: data.appendingPathIgnoringCase("metalprocessitemlist.txt"),
+                to: output, for: locale
+            )
 
             var skillInfoInput = SkillInfoConverter.Input(directory: root.appendingPathIgnoringCase("data/luafiles514/lua files/skillinfoz"))
             skillInfoInput.skillinfolist = luaFiles.appendingPathIgnoringCase("skillinfoz/skillinfolist.lub")
@@ -181,6 +193,10 @@ struct Convert: ParsableCommand {
             from: .txt(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.txt")),
             to: output, for: .id
         )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
+            to: output, for: .id
+        )
         try SkillInfoConverter().convert(
             from: .init(directory: root.appendingPathIgnoringCase("data/luafiles514/lua files/skillinfoz")),
             to: output, for: .id
@@ -212,6 +228,10 @@ struct Convert: ParsableCommand {
         )
         try MessageStringConverter().convert(
             from: .txt(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.txt")),
+            to: output, for: .en
+        )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
             to: output, for: .en
         )
         try SkillInfoConverter().convert(
@@ -248,6 +268,10 @@ struct Convert: ParsableCommand {
         )
         try MessageStringConverter().convert(
             from: .txt(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.txt")),
+            to: output, for: .ja
+        )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
             to: output, for: .ja
         )
         try MonsterNameConverter().convert(
@@ -294,6 +318,10 @@ struct Convert: ParsableCommand {
         )
         try MessageStringConverter().convert(
             from: .csv(msgStringTableURL: root.appendingPathIgnoringCase("data/MsgStringTable.csv"), column: 1),
+            to: output, for: .ko
+        )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
             to: output, for: .ko
         )
         try MonsterNameConverter().convert(
@@ -345,6 +373,10 @@ struct Convert: ParsableCommand {
                 from: .csv(msgStringTableURL: root.appendingPathIgnoringCase("data/MsgStringTable_ml.csv"), column: messageStringColumn),
                 to: output, for: locale
             )
+            try MetalProcessItemListConverter().convert(
+                from: root.appendingPathIgnoringCase("data/\(language)/metalprocessitemlist.txt"),
+                to: output, for: locale, encoding: .utf8
+            )
 
             var skillInfoInput = SkillInfoConverter.Input(directory: root.appendingPathIgnoringCase("data/luafiles514/lua files/skillinfoz"))
             skillInfoInput.skillinfolist = luaFiles.appendingPathIgnoringCase("skillinfoz/skillinfolist.lub")
@@ -377,6 +409,10 @@ struct Convert: ParsableCommand {
         )
         try MessageStringConverter().convert(
             from: .txt(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.txt")),
+            to: output, for: .ru
+        )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
             to: output, for: .ru
         )
         try MonsterNameConverter().convert(
@@ -416,6 +452,10 @@ struct Convert: ParsableCommand {
             from: .csv(msgStringTableURL: root.appendingPathIgnoringCase("data/MsgStringTable.csv"), column: 1),
             to: output, for: .zhHant
         )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
+            to: output, for: .zhHant
+        )
         try MonsterNameConverter().convert(
             from: root.appendingPathIgnoringCase("mobname.txt"),
             to: output, for: .zhHant
@@ -451,6 +491,10 @@ struct Convert: ParsableCommand {
         )
         try MessageStringConverter().convert(
             from: .txt(msgStringTableURL: root.appendingPathIgnoringCase("data/msgstringtable.txt")),
+            to: output, for: .th
+        )
+        try MetalProcessItemListConverter().convert(
+            from: root.appendingPathIgnoringCase("data/metalprocessitemlist.txt"),
             to: output, for: .th
         )
         try SkillInfoConverter().convert(

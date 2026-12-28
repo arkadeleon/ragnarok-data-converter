@@ -89,6 +89,7 @@ Output/
 | `ItemRandomOptionName.json` | Random option display names |
 | `MapInfo.json` | Map display names and sign titles |
 | `MessageString.json` | Indexed message string table |
+| `MetalProcessItemList.json` | Forging and crafting required material lines |
 | `MonsterName.json` | Monster names |
 | `SkillInfo.json` | Skill names and descriptions |
 | `StatusInfo.json` | Status description lines and their colors |

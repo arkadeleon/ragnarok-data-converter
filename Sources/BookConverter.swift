@@ -13,18 +13,18 @@ struct Book: Codable {
 }
 
 struct BookConverter {
-    func convert(from directories: [URL], to output: URL, for locale: Locale, encoding: String.Encoding? = nil) throws {
+    func convert(from inputs: [URL], to output: URL, for locale: Locale, encoding: String.Encoding? = nil) throws {
         print("Converting book for \(locale.path)")
 
         let preferredEncoding = encoding ?? locale.preferredEncoding
         var books: [String : Book] = [:]
 
-        for directory in directories {
-            guard FileManager.default.fileExists(atPath: directory.path) else {
+        for input in inputs {
+            guard FileManager.default.fileExists(atPath: input.path) else {
                 continue
             }
 
-            let fileURLs = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
+            let fileURLs = try FileManager.default.contentsOfDirectory(at: input, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
 
             for fileURL in fileURLs {
                 guard fileURL.pathExtension.lowercased() == "txt",
@@ -33,9 +33,9 @@ struct BookConverter {
                 }
 
                 let data = try Data(contentsOf: fileURL)
-                let text = decodeBookText(data, for: locale, preferredEncoding: preferredEncoding)
+                let string = string(from: data, for: locale, preferredEncoding: preferredEncoding)
                 let key = String(format: "%07d", bookID)
-                books[key] = parseBookInfo(from: text)
+                books[key] = book(from: string)
             }
         }
 
@@ -48,8 +48,8 @@ struct BookConverter {
         try jsonData.write(to: jsonURL)
     }
 
-    private func decodeBookText(_ rawData: Data, for locale: Locale, preferredEncoding: String.Encoding) -> String {
-        var data = rawData
+    private func string(from data: Data, for locale: Locale, preferredEncoding: String.Encoding) -> String {
+        var data = data
         while data.last == 0 {
             data.removeLast()
         }
@@ -64,9 +64,7 @@ struct BookConverter {
         }
 
         let singleByteEncodings: Set<String.Encoding> = [.cp1251, .cp1252, .cp1254]
-        if singleByteEncodings.contains(preferredEncoding),
-           let cp949 = String(data: data, encoding: .cp949),
-           looksLikeKoreanCP949(cp949, locale: locale) {
+        if singleByteEncodings.contains(preferredEncoding), let cp949 = String(data: data, encoding: .cp949), looksLikeKoreanCP949(cp949, locale: locale) {
             return cp949
         }
 
@@ -84,15 +82,15 @@ struct BookConverter {
             }
         }
 
-        var converted: NSString?
+        var convertedString: NSString?
         let options: [StringEncodingDetectionOptionsKey : Any] = [
             .suggestedEncodingsKey: [preferredEncoding.rawValue],
             .useOnlySuggestedEncodingsKey: true,
             .allowLossyKey: true,
         ]
-        let usedEncoding = NSString.stringEncoding(for: data, encodingOptions: options, convertedString: &converted, usedLossyConversion: nil)
-        if usedEncoding != 0, let converted {
-            return converted as String
+        let usedEncoding = NSString.stringEncoding(for: data, encodingOptions: options, convertedString: &convertedString, usedLossyConversion: nil)
+        if usedEncoding != 0, let convertedString {
+            return convertedString as String
         }
 
         return String(data: data, encoding: .isoLatin1) ?? ""
@@ -138,11 +136,11 @@ struct BookConverter {
         return thaiCount >= 10 && Double(thaiCount) / Double(nonASCIICount) >= 0.9
     }
 
-    private func parseBookInfo(from text: String, linesPerPage: Int = 19) -> Book {
-        let normalized = text
+    private func book(from string: String, linesPerPage: Int = 19) -> Book {
+        let string = string
             .replacingOccurrences(of: "\r\n", with: "\n")
             .replacingOccurrences(of: "\r", with: "\n")
-        var lines = normalized.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        var lines = string.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
 
         var backgroundColor: String?
         if let firstLine = lines.first, firstLine.hasPrefix("%"), firstLine.count >= 7 {
